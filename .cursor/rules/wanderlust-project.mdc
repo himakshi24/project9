@@ -1,0 +1,28 @@
+---
+description: WanderLust project stack and conventions (Express, MongoDB, EJS)
+alwaysApply: true
+---
+
+# WanderLust Project Context
+
+## Stack
+- **Backend**: Node.js, Express 5
+- **Database**: MongoDB with Mongoose
+- **Views**: EJS with ejs-mate (layout: `views/layout/boilerplate.ejs`)
+- **Auth**: Passport (local strategy), express-session, connect-flash
+- **Uploads**: Multer + Cloudinary (see `CloudConfig.js`)
+
+## Structure
+- `app.js` – entry; session, passport, routes
+- `routes/` – listing, reviews, user
+- `controllers/` – request handlers
+- `models/` – Listing, Review, User (Mongoose)
+- `views/` – EJS templates; use `views/` not root `listings/` or `layout/`
+- `middleware.js` – `isLoggedIn`, `isOwner`, `isReviewAuthor`, `validateListing`
+- `utils/wrapAsync.js` – use for async route handlers
+
+## Conventions
+- Use `wrapAsync()` for async controllers to centralize error handling.
+- Listing routes under `/listings`; nested reviews at `/listings/:id/reviews`.
+- Use `mergeParams: true` on the reviews router for `:id`.
+- Never hardcode secrets; use `process.env` and `.env` (see `.env.example`).
